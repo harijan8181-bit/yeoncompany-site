@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aim Trainer</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#07061a;color:#eef;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+  .card{max-width:420px;margin:24px;padding:28px 24px;border:1px solid #2a2850;border-radius:22px;background:#120f2b;text-align:center;box-shadow:0 0 40px #00e5ff22}
+  h1{font-size:22px;margin:0 0 6px}
+  .score{font-size:44px;font-weight:800;color:#00e5ff;margin:14px 0 4px;text-shadow:0 0 18px #00e5ff88}
+  .sub{color:#a7a6c8;font-size:14px;line-height:1.5}
+  a.btn,button{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:26px;border:0;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+  .main{background:#00e5ff;color:#06121a}
+  .ghost{background:transparent;color:#eef;border:1px solid #3a3870}
+  code{display:block;margin-top:16px;padding:10px;border-radius:10px;background:#0b0920;color:#cfd;font-size:13px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="t"></h1>
+  <div class="score" id="s"></div>
+  <div class="sub" id="d"></div>
+  <a class="btn main" id="open"></a>
+  <a class="btn ghost" id="get"></a>
+  <code id="c"></code>
+  <button class="ghost" id="copy"></button>
+  <p class="sub" id="h"></p>
+</div>
+<script>
+(function(){
+  var PKG="com.yeoncompany.aimtrainer", PLAY="https://play.google.com/store/apps/details?id="+PKG;
+  var L={
+    ko:["친구의 에임 트레이너 도전장","같은 조건으로 이 점수를 넘어 보세요","같은 조건으로 연습해 보세요","앱에서 열기","Google Play에서 받기","코드 복사","복사했어요","앱이 바로 안 열리면: 앱 → 직접 연습 → 코드 넣기에 코드를 붙여 넣으세요.","도전 코드를 찾지 못했어요"],
+    en:["A friend's Aim Trainer challenge","Beat this score with the same setup","Practice with the same setup","Open in the app","Get it on Google Play","Copy code","Copied","If the app doesn't open: App → Custom → Enter code, then paste it.","No challenge code found"],
+    es:["Reto de Aim Trainer de un amigo","Supera esta puntuación con la misma configuración","Practica con la misma configuración","Abrir en la app","Descargar en Google Play","Copiar código","Copiado","Si la app no abre: App → Personalizado → Usar código y pégalo.","No se encontró el código"],
+    pt:["Desafio de Aim Trainer de um amigo","Supere esta pontuação com a mesma configuração","Treine com a mesma configuração","Abrir no app","Baixar no Google Play","Copiar código","Copiado","Se o app não abrir: App → Personalizado → Usar código e cole.","Código não encontrado"],
+    hi:["दोस्त की एम ट्रेनर चुनौती","इसी सेटअप में यह स्कोर हराएँ","इसी सेटअप में अभ्यास करें","ऐप में खोलें","Google Play से पाएँ","कोड कॉपी करें","कॉपी हो गया","ऐप न खुले तो: ऐप → अपना अभ्यास → कोड डालें में पेस्ट करें।","चुनौती कोड नहीं मिला"]
+  };
+  var lang=(navigator.language||"en").slice(0,2).toLowerCase(); var T=L[lang]||L.en;
+  document.documentElement.lang=L[lang]?lang:"en";
+  var q=new URLSearchParams(location.search).get("c")||"";
+  var m=/^AT1-([a-z]+)-(\d{2,3})-(\d{2,3})-(\d{2,3})-([ALRUD])(?:-(\d{1,6}))?$/i.exec(q.trim());
+  var $=function(i){return document.getElementById(i)};
+  $("t").textContent=T[0]; $("get").textContent=T[4]; $("get").href=PLAY;
+  if(!m){ $("d").textContent=T[8]; $("open").style.display="none"; $("c").style.display="none"; $("copy").style.display="none"; return; }
+  var code=m[0], score=m[6];
+  if(score){ $("s").textContent = m[1].toLowerCase()==="track" ? (score/10).toFixed(1)+"%" : Number(score).toLocaleString(); $("d").textContent=T[1]; }
+  else { $("s").style.display="none"; $("d").textContent=T[2]; }
+  var target="yeoncompany.com/aim/?c="+encodeURIComponent(code);
+  $("open").textContent=T[3];
+  $("open").href=/android/i.test(navigator.userAgent)
+    ? "intent://"+target+"#Intent;scheme=https;package="+PKG+";S.browser_fallback_url="+encodeURIComponent(PLAY)+";end"
+    : PLAY;
+  $("c").textContent=code; $("copy").textContent=T[5]; $("h").textContent=T[7];
+  $("copy").onclick=function(){
+    var done=function(){ $("copy").textContent=T[6]; };
+    if(navigator.clipboard){ navigator.clipboard.writeText(code).then(done,function(){}); }
+  };
+})();
+</script>
+</body>
+</html>

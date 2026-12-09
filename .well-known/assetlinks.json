@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yeoncompany.aimtrainer.debug",
+      "sha256_cert_fingerprints": ["99:C4:A5:53:81:A0:57:00:A6:E9:0D:75:AD:29:EC:14:A9:E5:65:30:54:54:06:75:57:49:AA:76:C5:E7:C2:D3"]
+    }
+  }
+]
